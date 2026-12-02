@@ -1,8 +1,7 @@
-import * as taskRepository from "../repositories/taskRepository.js";
+import taskRepository from "../repositories/taskRepository.js";
 
 const getAllTasks = () => taskRepository.getAllTasks();
 
-const creatrTask =(task) => taskRepository.createTask(task);
+const createTask = (task) => taskRepository.createTask(task);
 
-export { getAllTasks , creatrTask };
-
+export { getAllTasks, createTask };

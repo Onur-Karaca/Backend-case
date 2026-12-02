@@ -1,13 +1,29 @@
 
+class TaskRepository {
 
-const tasks = [];
+    constructor() {
+        this.tasks = [];
+        this.nextId = 1;
+    }
 
-const getAllTasks = () => tasks;
+    getAllTasks() {
+        return this.tasks;
+    }
 
-const createTask = (task) => {
-    
-    tasks.push(task);
-    return task;
-};
+    createTask(task) {
 
-export { getAllTasks, createTask };
+        const newTask = Object.assign({}, task, {
+            id: this.nextId
+        });
+
+        this.nextId++;
+
+        this.tasks.push(newTask);
+
+        return newTask;
+    }
+}
+
+const taskRepository = new TaskRepository();
+
+export default taskRepository;
