@@ -10,6 +10,10 @@ class TaskRepository {
         return this.tasks;
     }
 
+        getTaskById(id) {
+            return this.tasks.find((task) => task.id === id);
+         }
+         
     createTask(task) {
 
         const newTask = Object.assign({}, task, {
