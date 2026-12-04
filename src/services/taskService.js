@@ -6,6 +6,9 @@ const getTaskById = (id) => taskRepository.getTaskById(id);
 
 const createTask = (task) => taskRepository.createTask(task);
 
+const deleteTask = (id) => taskRepository.deleteTask(id);
+
+
 const updateTask = (id, changes) => {
 
     if (!changes || typeof changes !== "object" || Array.isArray(changes)) {
@@ -30,5 +33,5 @@ const updateTask = (id, changes) => {
     return { task: taskRepository.updateTask(id, changes) };
 };
     
-export { getAllTasks, getTaskById, createTask, updateTask };
+export { getAllTasks, getTaskById, createTask, updateTask, deleteTask };
 

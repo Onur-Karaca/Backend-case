@@ -58,6 +58,7 @@ const updateTask = (req, res) => {
             }
         });
     }
+        
 
     if (!result.task) {
         return res.status(404).json({
@@ -69,6 +70,36 @@ const updateTask = (req, res) => {
     }
 
     res.json(result.task);
+
+};
+        const deleteTask = (req, res) => {
+
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({
+            error: {
+                code: "INVALID_ID",
+                message: "Gecersiz ID"
+            }
+        });
+    }
+
+    const result = taskService.deleteTask(id);
+
+    if (!result) {
+        return res.status(404).json({
+            error: {
+                code: "TASK_NOT_FOUND",
+                message: "Gorev bulunamadi"
+            }
+        });
+    }
+
+    res.status(204).send();
 };
 
-export { getAllTasks, createTask, getTaskById, updateTask };
+    
+
+
+export { getAllTasks, createTask, getTaskById, updateTask, deleteTask };
