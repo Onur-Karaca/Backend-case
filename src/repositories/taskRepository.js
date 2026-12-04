@@ -13,7 +13,7 @@ class TaskRepository {
         getTaskById(id) {
             return this.tasks.find((task) => task.id === id);
          }
-         
+
     createTask(task) {
 
         const newTask = Object.assign({}, task, {
@@ -26,6 +26,15 @@ class TaskRepository {
 
         return newTask;
     }
+
+updateTask(id, changes) {
+    const task = this.getTaskById(id);
+    if (!task) {
+        return undefined;
+    }
+     Object.assign(task, changes);
+     return task;
+}
 }
 
 const taskRepository = new TaskRepository();

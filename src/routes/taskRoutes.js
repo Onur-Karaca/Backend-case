@@ -10,5 +10,6 @@ router.get("/:id", taskController.getTaskById);
 
 router.post("/", taskController.createTask);
 
+router.patch("/:id", taskController.updateTask);
 
 export default router;
