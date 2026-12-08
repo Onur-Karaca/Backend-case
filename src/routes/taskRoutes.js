@@ -14,4 +14,6 @@ router.patch("/:id", taskController.updateTask);
 
 router.delete("/:id", taskController.deleteTask);
 
+router.patch("/:id/complete", taskController.completeTask);
+
 export default router;

@@ -1,8 +1,19 @@
 import * as taskService from "../services/taskService.js";
 
 const getAllTasks = (req, res) => {
-    const tasks = taskService.getAllTasks();
-    res.json(tasks);
+
+    const result = taskService.getAllTasks(req.query);
+
+    if (result.error) {
+        return res.status(400).json({
+            error: {
+                code: "INVALID_FILTER",
+                message: result.error
+            }
+        });
+    }
+
+    res.json(result.tasks);
 };
 
 const getTaskById = (req, res) => {
@@ -32,8 +43,19 @@ const getTaskById = (req, res) => {
 };
 
 const createTask = (req, res) => {
-    const task = taskService.createTask(req.body);
-    res.status(201).json(task);
+
+    const result = taskService.createTask(req.body);
+
+    if (result.error) {
+        return res.status(400).json({
+            error: {
+                code: "INVALID_TASK_DATA",
+                message: result.error
+            }
+        });
+    }
+
+    res.status(201).json(result.task);
 };
 
 const updateTask = (req, res) => {
@@ -58,7 +80,6 @@ const updateTask = (req, res) => {
             }
         });
     }
-        
 
     if (!result.task) {
         return res.status(404).json({
@@ -70,10 +91,9 @@ const updateTask = (req, res) => {
     }
 
     res.json(result.task);
-
 };
-        const deleteTask = (req, res) => {
 
+const deleteTask = (req, res) => {
     const id = Number(req.params.id);
 
     if (!Number.isInteger(id) || id <= 0) {
@@ -99,7 +119,37 @@ const updateTask = (req, res) => {
     res.status(204).send();
 };
 
-    
+const completeTask = (req, res) => {
+    const id = Number(req.params.id);
 
+    if (!Number.isInteger(id) || id <= 0) {
+        return res.status(400).json({
+            error: {
+                code: "INVALID_ID",
+                message: "Gecersiz ID"
+            }
+        });
+    }
 
-export { getAllTasks, createTask, getTaskById, updateTask, deleteTask };
+    const task = taskService.completeTask(id);
+
+    if (!task) {
+        return res.status(404).json({
+            error: {
+                code: "TASK_NOT_FOUND",
+                message: "Gorev bulunamadi"
+            }
+        });
+    }
+
+    res.json(task);
+};
+
+export {
+    getAllTasks,
+    createTask,
+    getTaskById,
+    updateTask,
+    deleteTask,
+    completeTask
+};

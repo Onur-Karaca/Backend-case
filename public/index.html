@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taskflow · Görevler</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/tasks.js"></script>
+</head>
+<body>
+  <header class="top"><div class="shell brand"><span class="mark" aria-hidden="true">✓</span> Taskflow</div></header>
+  <main class="shell">
+    <section class="intro">
+      <div><h1>Görevler</h1><p>Günlük işlerini planla ve ilerlemeni takip et.</p></div>
+      <button class="primary" id="new-task">+ Yeni görev</button>
+    </section>
+    <section class="stats" aria-label="Görev özeti">
+      <div><span>Toplam görev</span><strong id="total">—</strong></div>
+      <div><span>Açık görevler</span><strong id="open">—</strong></div>
+      <div><span>Tamamlanan</span><strong id="done">—</strong></div>
+    </section>
+    <section class="board" aria-labelledby="list-heading">
+      <div class="toolbar">
+        <h2 id="list-heading">Görev listesi</h2>
+        <div class="controls">
+          <input id="search" type="search" placeholder="Görev ara…" aria-label="Görev ara">
+          <select id="filter" aria-label="Duruma göre filtrele">
+            <option value="all">Tüm durumlar</option><option value="open">Açık</option><option value="done">Tamamlanan</option>
+          </select>
+        </div>
+      </div>
+      <p id="feedback" class="feedback" role="status"></p>
+      <button id="retry" class="retry" hidden>Tekrar dene</button>
+      <ul id="tasks" class="tasks"></ul>
+    </section>
+  </main>
+  <dialog id="editor">
+    <form id="task-form">
+      <h2 id="editor-title">Yeni görev</h2>
+      <label>Başlık<input name="title" required maxlength="120" autofocus></label>
+      <label>Açıklama<textarea name="description" rows="3"></textarea></label>
+      <div class="fields">
+        <label>Öncelik<select name="priority"><option value="low">Düşük</option><option value="medium" selected>Orta</option><option value="high">Yüksek</option></select></label>
+        <label>Şehir<input name="city"></label>
+      </div>
+      <p id="form-error" role="alert" class="error"></p>
+      <div class="actions"><button type="button" id="cancel">Vazgeç</button><button type="submit" class="primary">Kaydet</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog">
+    <form id="delete-form"><h2>Görevi sil</h2><p id="delete-message"></p><p id="delete-error" role="alert" class="error"></p>
+      <div class="actions"><button type="button" id="cancel-delete" autofocus>Vazgeç</button><button type="submit" class="danger">Sil</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
