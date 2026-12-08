@@ -1,6 +1,8 @@
 import taskRepository from "../repositories/taskRepository.js";
 import LogNotifier from "../notifiers/LogNotifier.js";
 import EmailNotifier from "../notifiers/EmailNotifier.js";
+import {getWeather}  from "./weatherService.js";  
+
 
 const notifiers = [
     new LogNotifier(),
@@ -44,31 +46,43 @@ const getTaskById = (id) => taskRepository.getTaskById(id);
 const createTask = (task) => {
 
     if (!task || typeof task !== "object" || Array.isArray(task)) {
-        return { error: "Gecersiz gorev verisi" };
+        return Promise.resolve({
+            error: "Gecersiz gorev verisi"
+        });
     }
 
     const requiredFields = ["title", "description", "priority", "city"];
 
     if (requiredFields.some((field) =>
         typeof task[field] !== "string" || task[field].trim() === "")) {
-        return { error: "Gorev alanlari eksik veya gecersiz" };
+        return Promise.resolve({
+            error: "Gorev alanlari eksik veya gecersiz"
+        });
     }
 
     const priorities = ["low", "medium", "high"];
 
     if (priorities.indexOf(task.priority) === -1) {
-        return { error: "Gecersiz priority" };
+        return Promise.resolve({
+            error: "Gecersiz priority"
+        });
     }
 
-    const newTask = {
-        title: task.title,
-        description: task.description,
-        priority: task.priority,
-        city: task.city,
-        status: "pending"
-    };
+    return getWeather(task.city).then((weather) => {
 
-    return { task: taskRepository.createTask(newTask) };
+        const newTask = {
+            title: task.title,
+            description: task.description,
+            priority: task.priority,
+            city: task.city,
+            status: "pending",
+            weather: weather
+        };
+
+        return {
+            task: taskRepository.createTask(newTask)
+        };
+    });
 };
 
 const deleteTask = (id) => taskRepository.deleteTask(id);
@@ -76,7 +90,7 @@ const deleteTask = (id) => taskRepository.deleteTask(id);
 const updateTask = (id, changes) => {
 
     if (!changes || typeof changes !== "object" || Array.isArray(changes)) {
-        return { error: "Gecersiz görev verisi" };
+        return { error: "Gecersiz gorev verisi" };
     }
 
     const allowedFields = ["title", "description", "priority", "city"];
@@ -84,7 +98,13 @@ const updateTask = (id, changes) => {
     const fields = Object.keys(changes);
 
     if (fields.length === 0 || fields.some((field) => allowedFields.indexOf(field) === -1)) {
-        return { error: "Gecersiz görev alanlari" };
+        return { error: "Gecersiz gorev alanlari" };
+    }
+
+    if (fields.some((field) =>
+        typeof changes[field] !== "string" ||
+        changes[field].trim() === "")) {
+        return { error: "Gecersiz gorev degeri" };
     }
 
     if (fields.indexOf("priority") !== -1) {
@@ -92,7 +112,7 @@ const updateTask = (id, changes) => {
         const priorities = ["low", "medium", "high"];
 
         if (priorities.indexOf(changes.priority) === -1) {
-            return { error: "Gecersiz öncelik değeri" };
+            return { error: "Gecersiz oncelik degeri" };
         }
     }
 
