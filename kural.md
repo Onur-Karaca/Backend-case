@@ -1,0 +1,1 @@
+Bu projede her zaman verileri class yapısı ile kullan.
