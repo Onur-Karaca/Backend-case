@@ -41,13 +41,10 @@ const getTaskById = (req, res) => {
 
     res.json(task);
 };
-    const createTask = (req, res) => {
-
-        return taskService.createTask(req.body)
-
+const createTask = (req, res, next) => {
+    return taskService.createTask(req.body)
         .then((result) => {
-
-            if (result.error){
+            if (result.error) {
                 return res.status(400).json({
                     error: {
                         code: "INVALID_TASK_DATA",
@@ -58,18 +55,9 @@ const getTaskById = (req, res) => {
 
             return res.status(201).json(result.task);
         })
-        .catch((error) => {
+        .catch(next);
+};
 
-            console.error(error);
-
-            return res.status(500).json({
-                error: {
-                code: "INTERNAL_SERVER_ERROR",
-                message: "Beklenmeyen sunucu hatasi"
-                }
-            });
-        });    
-    } 
 const updateTask = (req, res) => {
     const id = Number(req.params.id);
 
